@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/integrations/spark/operations/ddl/optimize/">
+
 <link rel="icon" href="../../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
@@ -392,6 +393,10 @@
     <a href="../../../../context/design/using-datagen-store/">Using the datagen store</a>
         
     <a href="../../../../context/design/sql-owner-recovery/">SQL query owner recovery</a>
+        
+    <a href="../../../../context/design/sql-stage-cache/">SQL stage cache</a>
+        
+    <a href="../../../../context/design/sql-result-spool/">SQL result spool</a>
       </div>
     </details>
   </div>
@@ -485,6 +490,9 @@
 </div>
 </div>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h2>
+<p>Save defaults such as <code>lance.compaction.batch_size</code> and <code>lance.compaction.max_bytes_per_file</code>
+as <a href="../create-table/#table-properties">table properties</a> to reuse them across runs.
+Explicit <code>WITH (...)</code> arguments override the corresponding table defaults for that operation.</p>
 <p>The <code>OPTIMIZE</code> command supports several options to control compaction behavior:</p>
 <table>
 <thead>

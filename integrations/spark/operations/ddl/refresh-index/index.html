@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/integrations/spark/operations/ddl/refresh-index/">
+
 <link rel="icon" href="../../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
@@ -392,6 +393,10 @@
     <a href="../../../../context/design/using-datagen-store/">Using the datagen store</a>
         
     <a href="../../../../context/design/sql-owner-recovery/">SQL query owner recovery</a>
+        
+    <a href="../../../../context/design/sql-stage-cache/">SQL stage cache</a>
+        
+    <a href="../../../../context/design/sql-result-spool/">SQL result spool</a>
       </div>
     </details>
   </div>
@@ -653,9 +658,8 @@ rebuild is the fix there.</p>
   <code>ngram</code>, <code>bloomfilter</code>, <code>rtree</code>, and <code>fts</code> (or <code>inverted</code>). A vector index cannot be created from
   Spark SQL either, so refreshing one is rejected and pointed at the Lance SDK rather than at
   <code>CREATE INDEX</code>, which could not build it.</li>
-<li><strong>Full-Build Options</strong>: <code>train</code>, <code>build_mode</code>, and <code>rows_per_range</code> are rejected. Range-mode
-  <code>btree</code> redistributes and sorts the whole table, which an incremental refresh does not do — use
-  <code>CREATE INDEX</code> to rebuild that way.</li>
+<li><code>REFRESH INDEX</code> rejects <code>train</code>, <code>build_mode</code>, and <code>rows_per_range</code>. Use <code>num_segments</code> to
+  control how many segments to build for the uncovered fragments.</li>
 <li><strong>Method Options Are Not Inherited</strong>: see <a href="#index-method-options">Index Method Options</a>.</li>
 <li><strong>Indexes Created Before Coverage Tracking</strong>: a segment that predates fragment coverage tracking
   has no fragment bitmap, so its coverage cannot be determined. <code>REFRESH INDEX</code> rejects such an
